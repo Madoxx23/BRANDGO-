@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Propuesta Brandgo × Aidalab IPS</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:   #1D1D1F;
+  --mid:     #6E6E73;
+  --light:   #F5F5F7;
+  --white:   #FFFFFF;
+  --blue:    #0071E3;
+  --blue-h:  #0077ED;
+  --divider: #D2D2D7;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 52px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.nav-brand {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--black);
+  letter-spacing: -0.3px;
+  text-decoration: none;
+}
+
+.nav-link {
+  font-size: 13px;
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 400;
+  transition: opacity 0.2s;
+}
+.nav-link:hover { opacity: 0.7; }
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.08s; }
+.d2 { transition-delay: 0.16s; }
+.d3 { transition-delay: 0.24s; }
+.d4 { transition-delay: 0.32s; }
+
+/* ── SECTIONS ── */
+.section {
+  padding: 120px 32px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.section-sm {
+  padding: 80px 32px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.section-alt {
+  background: var(--light);
+}
+.section-alt > .section,
+.section-alt > .section-sm {
+  background: transparent;
+}
+
+.section-dark {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* ── HERO ── */
+#hero-wrap {
+  padding-top: 52px;
+  background: var(--white);
+  text-align: center;
+}
+
+#hero {
+  padding: 140px 32px 100px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-size: 17px;
+  color: var(--mid);
+  margin-bottom: 20px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+}
+
+h1 {
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  margin-bottom: 24px;
+}
+
+.hero-sub {
+  font-size: clamp(19px, 2.5vw, 24px);
+  color: var(--mid);
+  font-weight: 400;
+  max-width: 600px;
+  margin: 0 auto 44px;
+  line-height: 1.5;
+  letter-spacing: -0.2px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-fill {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 980px;
+  font-size: 17px;
+  font-weight: 400;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+  font-family: inherit;
+  letter-spacing: -0.2px;
+}
+.btn-fill:hover { background: var(--blue-h); }
+
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--blue);
+  font-size: 17px;
+  text-decoration: none;
+  transition: opacity 0.2s;
+  letter-spacing: -0.2px;
+}
+.btn-text:hover { opacity: 0.7; }
+.btn-text::after { content: ' ›'; }
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 64px;
+  margin-top: 80px;
+  padding-top: 48px;
+  border-top: 1px solid var(--divider);
+  flex-wrap: wrap;
+}
+
+.stat { text-align: center; }
+.stat-num {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  line-height: 1;
+  display: block;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 13px;
+  color: var(--mid);
+  line-height: 1.4;
+}
+
+/* ── DIVIDER ── */
+hr {
+  border: none;
+  border-top: 1px solid var(--divider);
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* ── SECTION HEADERS ── */
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 14px;
+}
+
+h2 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.07;
+  margin-bottom: 20px;
+  color: inherit;
+}
+
+.lead {
+  font-size: 19px;
+  color: var(--mid);
+  max-width: 640px;
+  line-height: 1.6;
+  letter-spacing: -0.2px;
+  margin-bottom: 64px;
+}
+
+/* ── OPPORTUNITY ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.feature-cell {
+  padding: 40px 0 40px;
+  border-top: 1px solid var(--divider);
+}
+
+.feature-cell h3 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin-bottom: 10px;
+  color: var(--black);
+  line-height: 1.2;
+}
+
+.feature-cell p {
+  font-size: 15px;
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+.callout {
+  background: var(--light);
+  border-radius: 18px;
+  padding: 44px 48px;
+  margin-bottom: 56px;
+}
+
+.callout p {
+  font-size: 21px;
+  color: var(--black);
+  line-height: 1.55;
+  letter-spacing: -0.3px;
+  font-weight: 400;
+}
+
+/* ── OBJECTIVES ── */
+.obj-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.obj-cell {
+  padding: 40px 48px 40px 0;
+  border-top: 1px solid var(--divider);
+}
+
+.obj-cell:nth-child(even) {
+  padding-left: 48px;
+  padding-right: 0;
+  border-left: 1px solid var(--divider);
+}
+
+.obj-label {
+  font-size: 13px;
+  color: var(--blue);
+  font-weight: 500;
+  margin-bottom: 10px;
+  letter-spacing: -0.1px;
+}
+
+.obj-cell h3 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.obj-cell p {
+  font-size: 15px;
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+/* ── SERVICES ── */
+.svc-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.svc-table tr {
+  border-top: 1px solid var(--divider);
+}
+
+.svc-table tr:last-child {
+  border-bottom: 1px solid var(--divider);
+}
+
+.svc-table td {
+  padding: 24px 16px 24px 0;
+  vertical-align: top;
+  font-size: 15px;
+}
+
+.svc-table .svc-name {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--black);
+  width: 200px;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+.svc-table .svc-desc {
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+.svc-table .svc-qty {
+  font-size: 15px;
+  color: var(--black);
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+  padding-right: 0;
+}
+
+.svc-note-text {
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--mid);
+  line-height: 1.6;
+  border-top: 1px solid var(--divider);
+  padding-top: 24px;
+}
+
+/* ── PRICING ── */
+#pricing-wrap { text-align: center; }
+#pricing-wrap .section { text-align: center; }
+#pricing-wrap h2 { margin-bottom: 16px; }
+#pricing-wrap .lead { margin: 0 auto 80px; }
+
+.price-display {
+  margin-bottom: 12px;
+}
+
+.price-main {
+  font-size: clamp(72px, 12vw, 140px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--black);
+  line-height: 0.95;
+  display: block;
+}
+
+.price-currency {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 400;
+  vertical-align: super;
+  letter-spacing: -0.02em;
+}
+
+.price-period {
+  display: block;
+  font-size: 19px;
+  color: var(--mid);
+  margin-top: 16px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+}
+
+.price-breakdown-row {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin: 56px 0;
+  flex-wrap: wrap;
+}
+
+.pb-item { text-align: center; }
+.pb-num {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  display: block;
+  margin-bottom: 4px;
+}
+.pb-label {
+  font-size: 13px;
+  color: var(--mid);
+  line-height: 1.4;
+}
+
+.conditions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  text-align: left;
+  margin-top: 48px;
+  border-top: 1px solid var(--divider);
+}
+
+.cond {
+  padding: 24px 32px 24px 0;
+  border-top: 1px solid var(--divider);
+  font-size: 15px;
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+.cond:nth-child(even) {
+  padding-left: 32px;
+  padding-right: 0;
+  border-left: 1px solid var(--divider);
+}
+
+.cond strong {
+  display: block;
+  color: var(--black);
+  font-weight: 500;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+/* ── SECTOR DATA ── */
+.data-strip { background: var(--black); }
+.data-strip-inner {
+  max-width: 980px; margin: 0 auto; padding: 72px 32px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+}
+.data-item { padding-right: 40px; border-right: 1px solid rgba(255,255,255,0.1); }
+.data-item:nth-child(2) { padding-left: 40px; }
+.data-item:last-child { border-right: none; padding-left: 40px; padding-right: 0; }
+.data-num { font-size: clamp(40px,6vw,64px); font-weight: 700; letter-spacing: -0.04em; color: var(--white); line-height: 1; margin-bottom: 10px; display: block; }
+.data-num em { color: #0071E3; font-style: normal; }
+.data-item p { font-size: 15px; color: #86868B; line-height: 1.55; }
+.data-item strong { color: var(--white); font-weight: 500; }
+
+/* ── COMPARISON ── */
+.comp-wrap { padding: 100px 32px; max-width: 980px; margin: 0 auto; }
+.comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.comp-col { border-radius: 18px; overflow: hidden; }
+.comp-col-head { padding: 24px 32px; font-size: 15px; font-weight: 600; letter-spacing: -0.1px; }
+.comp-col-head span { display: block; font-size: 13px; font-weight: 400; margin-top: 2px; opacity: 0.7; }
+.comp-col.bad .comp-col-head { background: var(--light); color: var(--mid); }
+.comp-col.good .comp-col-head { background: var(--blue); color: #fff; }
+.comp-row { display: flex; align-items: flex-start; gap: 14px; padding: 18px 32px; border-bottom: 1px solid var(--divider); font-size: 15px; line-height: 1.5; }
+.comp-row:last-child { border-bottom: none; }
+.comp-col.bad .comp-row { background: #fff; color: var(--mid); }
+.comp-col.good .comp-row { background: #F0F6FF; color: var(--black); }
+.comp-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+
+/* ── ROI SIMULATOR ── */
+.roi-wrap { background: var(--light); }
+.roi-inner { max-width: 980px; margin: 0 auto; padding: 100px 32px; }
+.roi-card { background: var(--white); border-radius: 24px; padding: 52px; box-shadow: 0 2px 0 rgba(0,0,0,0.05), 0 8px 32px rgba(0,0,0,0.06); }
+.roi-slider-wrap { margin: 40px 0 36px; }
+.roi-slider-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.roi-slider-label span { font-size: 15px; color: var(--mid); }
+.roi-slider-label strong { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: var(--black); }
+input[type=range] { -webkit-appearance: none; width: 100%; height: 4px; border-radius: 2px; background: var(--divider); outline: none; cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.2); cursor: pointer; }
+.roi-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--divider); }
+.roi-result-item { text-align: center; }
+.roi-result-num { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; color: var(--black); display: block; margin-bottom: 6px; line-height: 1; }
+.roi-result-num.positive { color: #34C759; }
+.roi-result-label { font-size: 13px; color: var(--mid); line-height: 1.4; }
+.roi-note { margin-top: 24px; font-size: 13px; color: var(--mid); text-align: center; line-height: 1.6; }
+
+/* ── URGENCY TIMER ── */
+.urgency-bar { background: #111; padding: 18px 32px; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.urgency-label { font-size: 14px; color: #86868B; }
+.urgency-timer { display: flex; gap: 16px; align-items: center; }
+.timer-unit { text-align: center; }
+.timer-num { font-size: 26px; font-weight: 700; letter-spacing: -0.04em; color: var(--white); display: block; line-height: 1; font-variant-numeric: tabular-nums; }
+.timer-label { font-size: 10px; color: #555; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 3px; display: block; }
+.timer-sep { font-size: 22px; color: #333; font-weight: 300; margin-bottom: 14px; }
+
+/* ── FAQ ── */
+.faq-wrap { padding: 100px 32px; max-width: 720px; margin: 0 auto; }
+.faq-item { border-top: 1px solid var(--divider); }
+.faq-item:last-child { border-bottom: 1px solid var(--divider); }
+.faq-q { width: 100%; background: none; border: none; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; cursor: pointer; font-family: inherit; font-size: 17px; font-weight: 500; color: var(--black); text-align: left; letter-spacing: -0.2px; line-height: 1.3; transition: color 0.2s; }
+.faq-q:hover { color: var(--blue); }
+.faq-chevron { flex-shrink: 0; width: 22px; height: 22px; border: 1.5px solid var(--divider); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.3s, border-color 0.2s; }
+.faq-chevron svg { width: 10px; height: 10px; stroke: var(--mid); stroke-width: 2; fill: none; transition: stroke 0.2s; }
+.faq-item.open .faq-chevron { transform: rotate(180deg); border-color: var(--blue); }
+.faq-item.open .faq-chevron svg { stroke: var(--blue); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.25,0.46,0.45,0.94); }
+.faq-a-inner { padding: 0 0 24px; font-size: 15px; color: var(--mid); line-height: 1.7; }
+.faq-item.open .faq-a { max-height: 400px; }
+
+@media (max-width: 680px) {
+  .data-strip-inner { grid-template-columns: 1fr; gap: 36px; padding: 56px 20px; }
+  .data-item { border-right: none; padding: 0 !important; }
+  .comp-wrap { padding: 64px 20px; }
+  .comp-grid { grid-template-columns: 1fr; }
+  .roi-inner { padding: 64px 20px; }
+  .roi-card { padding: 32px 24px; }
+  .roi-results { grid-template-columns: 1fr; gap: 24px; }
+  .faq-wrap { padding: 64px 20px; }
+}
+
+/* ── PLAN CARD ── */
+#plan-wrap {
+  background: var(--light);
+}
+
+.plan-outer {
+  padding: 100px 32px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.plan-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.plan-header h2 { margin-bottom: 16px; }
+.plan-header .lead { margin: 0 auto; }
+
+.plan-card {
+  background: var(--white);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.06), 0 8px 32px rgba(0,0,0,0.07);
+}
+
+/* Top strip: price + tagline */
+.plan-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 48px 52px;
+  border-bottom: 1px solid var(--divider);
+  gap: 24px;
+  align-items: center;
+}
+
+.plan-top-left .plan-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+.plan-top-left .plan-price {
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--black);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.plan-top-left .plan-price-sub {
+  font-size: 14px;
+  color: var(--mid);
+  font-weight: 400;
+}
+
+.plan-top-right {
+  text-align: right;
+}
+
+.plan-tagline {
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--black);
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.plan-cta-inline {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 980px;
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.plan-cta-inline:hover { background: var(--blue-h); }
+
+/* Goals row */
+.plan-goals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--divider);
+}
+
+.plan-goal {
+  padding: 32px 28px;
+  border-right: 1px solid var(--divider);
+}
+.plan-goal:last-child { border-right: none; }
+
+.goal-icon {
+  font-size: 22px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.goal-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+
+.plan-goal h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--black);
+  letter-spacing: -0.2px;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.plan-goal p {
+  font-size: 13px;
+  color: var(--mid);
+  line-height: 1.55;
+}
+
+/* Deliverables grid */
+.plan-deliverables {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--divider);
+}
+
+.plan-del {
+  padding: 28px 28px;
+  border-right: 1px solid var(--divider);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.plan-del:last-child { border-right: none; }
+.plan-del:nth-child(3) { border-right: none; }
+.plan-del:nth-child(4),
+.plan-del:nth-child(5),
+.plan-del:nth-child(6) {
+  border-top: 1px solid var(--divider);
+}
+.plan-del:nth-child(6) { border-right: none; }
+
+.del-qty {
+  flex-shrink: 0;
+  background: var(--light);
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-align: center;
+}
+
+.del-qty strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--black);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.del-qty span {
+  font-size: 10px;
+  color: var(--mid);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.del-info h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 4px;
+  letter-spacing: -0.2px;
+}
+
+.del-info p {
+  font-size: 13px;
+  color: var(--mid);
+  line-height: 1.5;
+}
+
+/* Footer row: included flags */
+.plan-includes {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 24px 52px;
+  flex-wrap: wrap;
+}
+
+.plan-includes-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mid);
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.incl-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--black);
+  font-weight: 400;
+}
+
+.incl-check {
+  width: 18px;
+  height: 18px;
+  background: #34C759;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.incl-check svg {
+  width: 10px;
+  height: 10px;
+  stroke: #fff;
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* responsive plan card */
+@media (max-width: 760px) {
+  .plan-outer { padding: 64px 16px; }
+  .plan-top { grid-template-columns: 1fr; padding: 32px 28px; }
+  .plan-top-right { text-align: left; }
+  .plan-goals { grid-template-columns: 1fr 1fr; }
+  .plan-goal { border-bottom: 1px solid var(--divider); }
+  .plan-goal:nth-child(2) { border-right: none; }
+  .plan-goal:nth-child(3),
+  .plan-goal:nth-child(4) { border-bottom: none; }
+  .plan-deliverables { grid-template-columns: 1fr 1fr; }
+  .plan-del:nth-child(2) { border-right: none; }
+  .plan-del:nth-child(3) { border-right: 1px solid var(--divider); border-top: 1px solid var(--divider); }
+  .plan-del:nth-child(4) { border-top: 1px solid var(--divider); }
+  .plan-del:nth-child(5) { border-top: 1px solid var(--divider); border-right: none; }
+  .plan-del:nth-child(6) { border-top: 1px solid var(--divider); }
+  .plan-includes { padding: 20px 28px; gap: 16px; }
+}
+
+@media (max-width: 500px) {
+  .plan-goals { grid-template-columns: 1fr; }
+  .plan-goal { border-right: none !important; }
+  .plan-deliverables { grid-template-columns: 1fr; }
+  .plan-del { border-right: none !important; border-top: 1px solid var(--divider) !important; }
+  .plan-del:first-child { border-top: none !important; }
+}
+
+/* ── PROCESS ── */
+.process-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.process-item {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 24px;
+  padding: 40px 0;
+  border-top: 1px solid var(--divider);
+  align-items: start;
+}
+
+.process-item:last-child {
+  border-bottom: 1px solid var(--divider);
+}
+
+.process-num {
+  font-size: 17px;
+  color: var(--mid);
+  font-weight: 400;
+  padding-top: 2px;
+}
+
+.process-item h3 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin-bottom: 8px;
+  color: var(--black);
+  line-height: 1.2;
+}
+
+.process-item p {
+  font-size: 15px;
+  color: var(--mid);
+  line-height: 1.65;
+}
+
+/* ── CTA ── */
+#cta-wrap {
+  background: var(--black);
+  text-align: center;
+}
+
+#cta-wrap .section {
+  padding: 120px 32px;
+}
+
+#cta-wrap h2 {
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+#cta-wrap .lead {
+  color: #86868B;
+  margin: 0 auto 44px;
+}
+
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: #fff;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 980px;
+  font-size: 17px;
+  font-weight: 400;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s;
+  font-family: inherit;
+  letter-spacing: -0.2px;
+}
+.wa-btn:hover { opacity: 0.88; }
+
+.wa-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+  flex-shrink: 0;
+}
+
+.cta-sub {
+  margin-top: 24px;
+  font-size: 13px;
+  color: #86868B;
+}
+
+/* ── FLOAT ── */
+.float-wa {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 200;
+  width: 54px;
+  height: 54px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: pop-in 0.4s 1s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+.float-wa:hover { transform: scale(1.06); box-shadow: 0 8px 24px rgba(0,0,0,0.22); }
+@keyframes pop-in {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.float-wa svg { width: 26px; height: 26px; fill: #fff; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--light);
+  padding: 32px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--mid);
+  line-height: 1.8;
+}
+
+footer a { color: var(--mid); text-decoration: none; }
+footer a:hover { color: var(--black); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  nav { padding: 0 20px; }
+  .section, .section-sm { padding: 80px 20px; }
+  #hero { padding: 100px 20px 80px; }
+
+  h1 { letter-spacing: -0.025em; }
+  h2 { letter-spacing: -0.025em; }
+
+  .hero-stats { gap: 36px; }
+  .two-col { grid-template-columns: 1fr; }
+  .obj-grid { grid-template-columns: 1fr; }
+  .obj-cell:nth-child(even) { padding-left: 0; border-left: none; }
+  .conditions-grid { grid-template-columns: 1fr; }
+  .cond:nth-child(even) { padding-left: 0; border-left: none; }
+
+  .svc-table .svc-name { width: 130px; font-size: 15px; }
+
+  .price-breakdown-row { gap: 32px; }
+  .process-item { grid-template-columns: 32px 1fr; gap: 16px; }
+
+  .callout { padding: 28px 24px; }
+  .callout p { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating WhatsApp -->
+<a class="float-wa" href="https://wa.me/573133929157?text=Hola%20Mauro%2C%20vi%20la%20propuesta%20de%20Brandgo%20para%20Aidalab%20IPS%20y%20me%20interesa%20saber%20m%C3%A1s." target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.83.738 5.485 2.027 7.797L0 32l8.418-2.007A15.937 15.937 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm7.27 19.425c-.398-.199-2.354-1.162-2.72-1.294-.366-.133-.633-.199-.9.199-.266.398-1.032 1.294-1.265 1.56-.233.266-.466.299-.864.1-.398-.2-1.682-.62-3.203-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.233-.398-.025-.613.175-.812.18-.178.398-.466.598-.7.199-.232.266-.398.398-.664.133-.266.067-.499-.033-.698-.1-.2-.9-2.168-1.232-2.967-.325-.78-.655-.674-.9-.686l-.766-.013c-.266 0-.698.1-1.065.499-.366.398-1.398 1.365-1.398 3.33 0 1.966 1.432 3.865 1.632 4.131.199.266 2.817 4.302 6.824 6.029.953.411 1.697.657 2.277.841.957.304 1.828.261 2.516.158.767-.114 2.354-.963 2.687-1.893.333-.93.333-1.727.233-1.893-.1-.166-.366-.266-.764-.465z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">Brandgo™</a>
+  <a class="nav-link" href="https://wa.me/573133929157?text=Hola%20Mauro%2C%20quiero%20agendar%20una%20reuni%C3%B3n." target="_blank">Agendar reunión</a>
+</nav>
+
+<!-- HERO -->
+<div id="hero-wrap">
+  <div id="hero">
+    <p class="hero-eyebrow reveal">Propuesta de Marketing Digital · Junio 2025</p>
+    <h1 class="reveal d1">El referente<br/>en Huila.</h1>
+    <p class="hero-sub reveal d2">Una estrategia de contenido digital para que Aidalab IPS lidere su sector en Neiva, La Plata, Pitalito y Rivera.</p>
+    <div class="hero-actions reveal d3">
+      <a class="btn-fill" href="#servicios">Ver la propuesta</a>
+      <a class="btn-text" href="#precio">Ver inversión</a>
+    </div>
+    <div class="hero-stats reveal d4">
+      <div class="stat">
+        <span class="stat-num">24</span>
+        <span class="stat-label">piezas producidas<br/>por mes</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">sedes cubiertas<br/>en Huila</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">plataformas<br/>activas</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<!-- DATOS DEL SECTOR -->
+<div class="data-strip">
+  <div class="data-strip-inner">
+    <div class="data-item reveal">
+      <span class="data-num">7 de <em>10</em></span>
+      <p><strong>pacientes en Colombia</strong> buscan servicios de salud en redes sociales o Google antes de tomar una decisión.</p>
+    </div>
+    <div class="data-item reveal d1">
+      <span class="data-num"><em>82</em>%</span>
+      <p><strong>de los laboratorios clínicos</strong> en ciudades intermedias no tienen estrategia de contenido activa en redes sociales.</p>
+    </div>
+    <div class="data-item reveal d2">
+      <span class="data-num">3<em>x</em></span>
+      <p><strong>más consultas</strong> genera un laboratorio con presencia digital activa frente a uno sin estrategia de contenido.</p>
+    </div>
+  </div>
+</div>
+
+<!-- OPORTUNIDAD -->
+<div>
+  <div class="section">
+    <p class="eyebrow reveal">La oportunidad</p>
+    <h2 class="reveal d1">Presencia en cuatro municipios.<br/>Casi ninguno lo tiene.</h2>
+
+    <div class="callout reveal d2">
+      <p>Los laboratorios clínicos en el Huila tienen poca presencia digital activa. Aidalab tiene la infraestructura y la trayectoria para convertirse en el referente del sector antes de que otro lo haga.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="feature-cell reveal">
+        <h3>El paciente decide antes de llegar</h3>
+        <p>Las redes sociales son hoy el primer punto de contacto. Antes de escoger dónde hacerse sus exámenes, el paciente revisa Instagram.</p>
+      </div>
+      <div class="feature-cell reveal d1">
+        <h3>Cuatro sedes, una sola estrategia</h3>
+        <p>Neiva, La Plata, Pitalito y Rivera bajo una comunicación coherente, diferenciadora y con identidad propia.</p>
+      </div>
+      <div class="feature-cell reveal d1">
+        <h3>Contenido que genera confianza</h3>
+        <p>Educamos a los pacientes, construimos autoridad médica y convertimos seguidores en personas que ya confían en Aidalab antes de entrar.</p>
+      </div>
+      <div class="feature-cell reveal d2">
+        <h3>La brecha está abierta</h3>
+        <p>Quien llegue primero con una estrategia sólida, se queda con el posicionamiento. Ese momento es ahora.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<!-- OBJETIVOS -->
+<div class="section-alt">
+  <div class="section">
+    <p class="eyebrow reveal">Lo que vamos a lograr</p>
+    <h2 class="reveal d1">Cuatro objetivos.</h2>
+    <p class="lead reveal d2">Cada uno con un propósito claro y resultados que se pueden medir.</p>
+
+    <div class="obj-grid">
+      <div class="obj-cell reveal">
+        <p class="obj-label">Posicionamiento</p>
+        <h3>Referente regional</h3>
+        <p>Consolidar a Aidalab IPS como el laboratorio de referencia en los cuatro municipios con presencia digital consistente.</p>
+      </div>
+      <div class="obj-cell reveal d1">
+        <p class="obj-label">Alcance</p>
+        <h3>Nuevos pacientes orgánicos</h3>
+        <p>Aumentar el alcance en redes sociales sin depender exclusivamente de pauta pagada, llegando a personas que no conocen Aidalab.</p>
+      </div>
+      <div class="obj-cell reveal d1">
+        <p class="obj-label">Confianza</p>
+        <h3>Autoridad en salud</h3>
+        <p>Contenido educativo elaborado con los especialistas del laboratorio que posiciona a Aidalab como fuente confiable.</p>
+      </div>
+      <div class="obj-cell reveal d2">
+        <p class="obj-label">Captación</p>
+        <h3>Seguidores que se convierten en pacientes</h3>
+        <p>Llamadas a la acción claras, respuesta ágil a comentarios y campañas segmentadas para cada sede.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<!-- SERVICIOS -->
+<div id="servicios">
+  <div class="section">
+    <p class="eyebrow reveal">Qué incluye</p>
+    <h2 class="reveal d1">Todo lo que necesita<br/>una estrategia completa.</h2>
+    <p class="lead reveal d2">No publicamos por publicar. Cada pieza tiene un propósito dentro de una estrategia que construye la marca de Aidalab mes a mes.</p>
+
+    <table class="svc-table">
+      <tbody>
+        <tr class="reveal">
+          <td class="svc-name">Reels</td>
+          <td class="svc-desc">Videos cortos para Instagram, Facebook y TikTok con edición profesional orientada al sector salud.</td>
+          <td class="svc-qty">4 / mes</td>
+        </tr>
+        <tr class="reveal d1">
+          <td class="svc-name">Posts en feed</td>
+          <td class="svc-desc">Piezas gráficas o fotografías para el feed de Instagram y Facebook. Diseño y copy incluidos.</td>
+          <td class="svc-qty">8 / mes</td>
+        </tr>
+        <tr class="reveal d1">
+          <td class="svc-name">Stories</td>
+          <td class="svc-desc">Historias tres veces por semana: recordatorios, encuestas, tips de salud, humanización de marca.</td>
+          <td class="svc-qty">~12 / mes</td>
+        </tr>
+        <tr class="reveal d2">
+          <td class="svc-name">Copywriting</td>
+          <td class="svc-desc">Redacción de pies de foto, guiones de reels elaborados con los especialistas, copies de stories y pauta.</td>
+          <td class="svc-qty">Todo el plan</td>
+        </tr>
+        <tr class="reveal d2">
+          <td class="svc-name">Gestión de pauta</td>
+          <td class="svc-desc">Configuración, segmentación y monitoreo de campañas pagadas en Meta Ads. Sin costo adicional.</td>
+          <td class="svc-qty">Continua</td>
+        </tr>
+        <tr class="reveal d3">
+          <td class="svc-name">Reporte mensual</td>
+          <td class="svc-desc">Informe de métricas clave: alcance, interacciones, crecimiento de seguidores y resultados de pauta.</td>
+          <td class="svc-qty">1 / mes</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="svc-note-text reveal">El presupuesto de inversión publicitaria en Meta no está incluido — el cliente lo maneja directamente con la plataforma. Brandgo configura y gestiona todas las campañas sin cobro adicional.</p>
+  </div>
+</div>
+
+<hr />
+
+<!-- COMPARATIVO -->
+<div>
+  <div class="comp-wrap">
+    <p class="eyebrow reveal">La diferencia</p>
+    <h2 class="reveal d1">Sin estrategia<br/>vs con Brandgo.</h2>
+    <p class="lead reveal d2">El contraste es claro. La pregunta no es si vale la pena — es cuánto cuesta no hacerlo.</p>
+
+    <div class="comp-grid">
+      <div class="comp-col bad reveal">
+        <div class="comp-col-head">
+          Sin estrategia digital
+          <span>Estado actual del sector en Huila</span>
+        </div>
+        <div class="comp-row"><span class="comp-icon">✕</span> Perfil desactualizado o sin publicaciones regulares</div>
+        <div class="comp-row"><span class="comp-icon">✕</span> Contenido sin coherencia ni identidad de marca</div>
+        <div class="comp-row"><span class="comp-icon">✕</span> Pacientes que no encuentran información y eligen otra opción</div>
+        <div class="comp-row"><span class="comp-icon">✕</span> Sin datos de alcance ni rendimiento</div>
+        <div class="comp-row"><span class="comp-icon">✕</span> Depender solo del voz a voz para crecer</div>
+        <div class="comp-row"><span class="comp-icon">✕</span> Las 4 sedes sin comunicación unificada</div>
+      </div>
+      <div class="comp-col good reveal d1">
+        <div class="comp-col-head">
+          Con Brandgo
+          <span>Lo que entregamos cada mes</span>
+        </div>
+        <div class="comp-row"><span class="comp-icon">✓</span> 24 piezas mensuales con estrategia y propósito</div>
+        <div class="comp-row"><span class="comp-icon">✓</span> Identidad visual y tono de voz consistentes</div>
+        <div class="comp-row"><span class="comp-icon">✓</span> Contenido educativo que genera confianza antes de la visita</div>
+        <div class="comp-row"><span class="comp-icon">✓</span> Reporte mensual con métricas reales</div>
+        <div class="comp-row"><span class="comp-icon">✓</span> Campañas pagadas segmentadas para cada sede</div>
+        <div class="comp-row"><span class="comp-icon">✓</span> Neiva, La Plata, Pitalito y Rivera bajo una sola voz</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<!-- URGENCY -->
+<div class="urgency-bar">
+  <span class="urgency-label">Esta propuesta vence en</span>
+  <div class="urgency-timer">
+    <div class="timer-unit">
+      <span class="timer-num" id="t-days">30</span>
+      <span class="timer-label">días</span>
+    </div>
+    <span class="timer-sep">:</span>
+    <div class="timer-unit">
+      <span class="timer-num" id="t-hours">00</span>
+      <span class="timer-label">horas</span>
+    </div>
+    <span class="timer-sep">:</span>
+    <div class="timer-unit">
+      <span class="timer-num" id="t-mins">00</span>
+      <span class="timer-label">min</span>
+    </div>
+    <span class="timer-sep">:</span>
+    <div class="timer-unit">
+      <span class="timer-num" id="t-secs">00</span>
+      <span class="timer-label">seg</span>
+    </div>
+  </div>
+</div>
+
+<!-- PRECIO -->
+<div id="precio-wrap" id="pricing-wrap">
+  <div class="section" style="text-align:center;" id="precio">
+    <p class="eyebrow reveal">Inversión</p>
+    <h2 class="reveal d1">Sin sorpresas.</h2>
+    <p class="lead reveal d2" style="margin: 0 auto 80px;">Un precio plano mensual por una estrategia completa. Sin contratos indefinidos, sin letras pequeñas.</p>
+
+    <div class="price-display reveal d2">
+      <span class="price-main"><span class="price-currency">$</span><span id="price-counter">1.500.000</span></span>
+      <span class="price-period">COP por mes · + IVA si aplica · mínimo 3 meses</span>
+    </div>
+
+    <div class="price-breakdown-row reveal d3">
+      <div class="pb-item">
+        <span class="pb-num" id="counter-pieza">$62.500</span>
+        <span class="pb-label">por pieza producida<br/>(sobre 24 piezas/mes)</span>
+      </div>
+      <div class="pb-item">
+        <span class="pb-num" id="counter-dia">$50.000</span>
+        <span class="pb-label">por día<br/>para posicionar 4 sedes</span>
+      </div>
+      <div class="pb-item">
+        <span class="pb-num">$0</span>
+        <span class="pb-label">de cobro adicional<br/>por gestión de pauta</span>
+      </div>
+    </div>
+
+    <div class="conditions-grid reveal d3">
+      <div class="cond">
+        <strong>Duración mínima</strong>
+        3 meses. Después del tercero, el contrato se renueva mes a mes.
+      </div>
+      <div class="cond">
+        <strong>Forma de pago</strong>
+        Mensual, dentro de los primeros 5 días calendario del mes siguiente.
+      </div>
+      <div class="cond">
+        <strong>Sesión de grabación</strong>
+        Una sesión mensual en Neiva incluida. Grabaciones en otras sedes requieren coordinación previa.
+      </div>
+      <div class="cond">
+        <strong>Aprobación de contenido</strong>
+        El cliente designa un responsable con plazo máximo de 48 horas por pieza.
+      </div>
+      <div class="cond">
+        <strong>Ajustes</strong>
+        Hasta 2 rondas de ajuste por pieza. Cambios adicionales se cotizan aparte.
+      </div>
+      <div class="cond">
+        <strong>Vigencia</strong>
+        Esta propuesta es válida por 30 días desde junio de 2025.
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<hr />
+
+<!-- SIMULADOR ROI -->
+<div class="roi-wrap">
+  <div class="roi-inner">
+    <div style="text-align:center; margin-bottom: 52px;">
+      <p class="eyebrow reveal">Simulador de retorno</p>
+      <h2 class="reveal d1">¿Cuánto vale un paciente nuevo?</h2>
+      <p class="lead reveal d2" style="margin: 0 auto;">Mueve el slider y ve cuánto representa la inversión en relación con los pacientes que puede generar.</p>
+    </div>
+    <div class="roi-card reveal d2">
+      <p style="font-size:15px; color:var(--mid); margin-bottom:4px;">Pacientes nuevos estimados por mes gracias a la estrategia digital</p>
+      <div class="roi-slider-wrap">
+        <div class="roi-slider-label">
+          <span>Pacientes / mes</span>
+          <strong><span id="roi-patients">15</span> pacientes</strong>
+        </div>
+        <input type="range" min="5" max="80" value="15" id="roi-slider" />
+      </div>
+      <div class="roi-results">
+        <div class="roi-result-item">
+          <span class="roi-result-num" id="roi-revenue">$2.250.000</span>
+          <span class="roi-result-label">Ingresos estimados<br/>por pacientes nuevos</span>
+        </div>
+        <div class="roi-result-item">
+          <span class="roi-result-num" id="roi-cost">$1.500.000</span>
+          <span class="roi-result-label">Inversión mensual<br/>en Brandgo</span>
+        </div>
+        <div class="roi-result-item">
+          <span class="roi-result-num positive" id="roi-net">+$750.000</span>
+          <span class="roi-result-label">Retorno neto<br/>estimado</span>
+        </div>
+      </div>
+      <p class="roi-note">Estimado con base en un ticket promedio de $150.000 COP por visita de laboratorio. El retorno real depende de múltiples factores; este simulador es orientativo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PLAN CARD -->
+<div id="plan-wrap">
+  <div class="plan-outer">
+
+    <div class="plan-header reveal">
+      <p class="eyebrow">El plan</p>
+      <h2>Todo lo que incluye,<br/>de un vistazo.</h2>
+      <p class="lead">Objetivos, entregables y lo que trae cada mes — presentado de forma clara.</p>
+    </div>
+
+    <div class="plan-card reveal d1">
+
+      <!-- Precio + tagline -->
+      <div class="plan-top">
+        <div class="plan-top-left">
+          <p class="plan-name">Plan Digital Mensual</p>
+          <p class="plan-price">$1.500.000 <span style="font-size:18px;font-weight:400;color:var(--mid)">COP</span></p>
+          <p class="plan-price-sub">por mes · + IVA si aplica · mínimo 3 meses</p>
+        </div>
+        <div class="plan-top-right">
+          <p class="plan-tagline">Estrategia completa para<br/>posicionar Aidalab IPS<br/>en el Huila.</p>
+          <a class="plan-cta-inline" href="https://wa.me/573133929157?text=Hola%20Mauro%2C%20quiero%20empezar%20con%20el%20plan%20de%20Brandgo%20para%20Aidalab." target="_blank">Empezar ahora</a>
+        </div>
+      </div>
+
+      <!-- 4 objetivos -->
+      <div class="plan-goals">
+        <div class="plan-goal">
+          <span class="goal-icon">📍</span>
+          <p class="goal-label">Objetivo 1</p>
+          <h4>Posicionamiento regional</h4>
+          <p>Referente en Neiva, La Plata, Pitalito y Rivera.</p>
+        </div>
+        <div class="plan-goal">
+          <span class="goal-icon">📡</span>
+          <p class="goal-label">Objetivo 2</p>
+          <h4>Alcance orgánico</h4>
+          <p>Nuevos pacientes sin depender solo de pauta pagada.</p>
+        </div>
+        <div class="plan-goal">
+          <span class="goal-icon">🩺</span>
+          <p class="goal-label">Objetivo 3</p>
+          <h4>Autoridad en salud</h4>
+          <p>Contenido educativo con los especialistas de Aidalab.</p>
+        </div>
+        <div class="plan-goal">
+          <span class="goal-icon">🎯</span>
+          <p class="goal-label">Objetivo 4</p>
+          <h4>Captación de pacientes</h4>
+          <p>Seguidores que se convierten en visitas reales.</p>
+        </div>
+      </div>
+
+      <!-- Entregables -->
+      <div class="plan-deliverables">
+        <div class="plan-del">
+          <div class="del-qty">
+            <strong>4</strong>
+            <span>/ mes</span>
+          </div>
+          <div class="del-info">
+            <h4>Reels</h4>
+            <p>Video corto para Instagram, Facebook y TikTok con edición profesional.</p>
+          </div>
+        </div>
+        <div class="plan-del">
+          <div class="del-qty">
+            <strong>8</strong>
+            <span>/ mes</span>
+          </div>
+          <div class="del-info">
+            <h4>Posts en feed</h4>
+            <p>Piezas gráficas o fotos para Instagram y Facebook. Diseño incluido.</p>
+          </div>
+        </div>
+        <div class="plan-del">
+          <div class="del-qty">
+            <strong>12</strong>
+            <span>/ mes</span>
+          </div>
+          <div class="del-info">
+            <h4>Stories</h4>
+            <p>Historias 3 veces por semana: tips, encuestas, recordatorios.</p>
+          </div>
+        </div>
+        <div class="plan-del">
+          <div class="del-qty">
+            <strong>∞</strong>
+            <span>&nbsp;</span>
+          </div>
+          <div class="del-info">
+            <h4>Copywriting</h4>
+            <p>Todos los textos: pies de foto, guiones, copies de stories y pauta.</p>
+          </div>
+        </div>
+        <div class="plan-del">
+          <div class="del-qty">
+            <strong>∞</strong>
+            <span>&nbsp;</span>
+          </div>
+          <div class="del-info">
+            <h4>Gestión de pauta</h4>
+            <p>Meta Ads: configuración, segmentación y monitoreo continuo.</p>
+          </div>
+        </div>
+        <div class="plan-del">
+          <div class="del-qty">
+            <strong>1</strong>
+            <span>/ mes</span>
+          </div>
+          <div class="del-info">
+            <h4>Reporte mensual</h4>
+            <p>Métricas clave + reunión virtual para definir el mes siguiente.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Incluidos -->
+      <div class="plan-includes">
+        <span class="plan-includes-label">Incluido</span>
+        <div class="incl-item">
+          <span class="incl-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+          Estrategia digital
+        </div>
+        <div class="incl-item">
+          <span class="incl-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+          Sesión de grabación mensual
+        </div>
+        <div class="incl-item">
+          <span class="incl-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+          Optimización de perfil
+        </div>
+        <div class="incl-item">
+          <span class="incl-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+          Gestión de pauta sin cobro extra
+        </div>
+        <div class="incl-item">
+          <span class="incl-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>
+          2 rondas de ajuste por pieza
+        </div>
+      </div>
+
+    </div><!-- /plan-card -->
+  </div>
+</div>
+
+<hr />
+
+<!-- PROCESO -->
+<div class="section-alt">
+  <div class="section">
+    <p class="eyebrow reveal">Así arrancamos</p>
+    <h2 class="reveal d1">De acuerdo a publicando<br/>en dos semanas.</h2>
+
+    <div class="process-list">
+      <div class="process-item reveal">
+        <span class="process-num">1</span>
+        <div>
+          <h3>Reunión de alineación</h3>
+          <p>Una videollamada para conocernos, entender la voz de Aidalab y definir los temas del primer mes.</p>
+        </div>
+      </div>
+      <div class="process-item reveal d1">
+        <span class="process-num">2</span>
+        <div>
+          <h3>Auditoría y estrategia digital</h3>
+          <p>Analizamos el estado actual de las redes, optimizamos los perfiles y definimos el tono de comunicación para cada plataforma.</p>
+        </div>
+      </div>
+      <div class="process-item reveal d1">
+        <span class="process-num">3</span>
+        <div>
+          <h3>Sesión de grabación</h3>
+          <p>Una sesión en Neiva con el equipo del laboratorio. Los guiones los preparamos con anticipación junto a los especialistas.</p>
+        </div>
+      </div>
+      <div class="process-item reveal d2">
+        <span class="process-num">4</span>
+        <div>
+          <h3>Aprobación y publicación</h3>
+          <p>El cliente revisa cada pieza en 48 horas. Brandgo publica, monitorea y responde comentarios generales.</p>
+        </div>
+      </div>
+      <div class="process-item reveal d2">
+        <span class="process-num">5</span>
+        <div>
+          <h3>Reporte y reunión de resultados</h3>
+          <p>Al cierre de cada mes: informe completo y reunión virtual para revisar métricas y definir los objetivos del siguiente mes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<!-- FAQ -->
+<div>
+  <div class="faq-wrap">
+    <p class="eyebrow reveal">Preguntas frecuentes</p>
+    <h2 class="reveal d1">Todo resuelto<br/>antes de empezar.</h2>
+
+    <div style="margin-top: 48px;">
+
+      <div class="faq-item reveal">
+        <button class="faq-q">
+          ¿Qué pasa si no apruebo el contenido a tiempo?
+          <span class="faq-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">El cliente tiene 48 horas para revisar y aprobar cada pieza. Si no hay respuesta en ese plazo, Brandgo puede publicar el contenido según el calendario acordado, o reprogramarlo para la siguiente semana. La comunicación fluida es clave para que el plan funcione.</div></div>
+      </div>
+
+      <div class="faq-item reveal d1">
+        <button class="faq-q">
+          ¿Puedo cancelar antes de los 3 meses?
+          <span class="faq-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">El compromiso mínimo es de 3 meses. Esto es necesario porque una estrategia de contenido necesita tiempo para generar resultados medibles — el algoritmo, la audiencia y la confianza se construyen de forma progresiva. Después del tercer mes, el contrato se renueva mes a mes y puede terminarse con 15 días de aviso.</div></div>
+      </div>
+
+      <div class="faq-item reveal d1">
+        <button class="faq-q">
+          ¿Quién graba los reels? ¿Necesitamos actores o modelos?
+          <span class="faq-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Los reels se graban con el equipo humano de Aidalab — doctores, personal del laboratorio, instalaciones reales. Esto genera mucho más confianza que actores externos. Brandgo prepara los guiones con anticipación y dirige la sesión. Si se requieren modelos o elementos adicionales, se cotizan aparte; Brandgo gestiona la logística.</div></div>
+      </div>
+
+      <div class="faq-item reveal d2">
+        <button class="faq-q">
+          ¿Pueden publicar en las otras sedes fuera de Neiva?
+          <span class="faq-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">La sesión de grabación mensual incluida es en Neiva. Para grabaciones en La Plata, Pitalito o Rivera, el cliente debe notificarlo con anticipación y asumir los gastos de transporte y viáticos del equipo. El contenido publicado sí puede incluir mensajes específicos para cada sede.</div></div>
+      </div>
+
+      <div class="faq-item reveal d2">
+        <button class="faq-q">
+          ¿Brandgo responde los mensajes directos y comentarios?
+          <span class="faq-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Brandgo gestiona respuestas a comentarios generales en publicaciones. Los mensajes directos que impliquen agendamiento de citas, cotización de exámenes o atención médica deben ser atendidos por el equipo de Aidalab — Brandgo puede ayudar con plantillas de respuesta para agilizar esa gestión.</div></div>
+      </div>
+
+      <div class="faq-item reveal d3">
+        <button class="faq-q">
+          ¿Cuándo vemos los primeros resultados?
+          <span class="faq-chevron"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Los primeros 30 días son de construcción: perfil optimizado, tono definido, primeras publicaciones. A partir del segundo mes se ven métricas de crecimiento orgánico. El alcance real y la captación de pacientes se consolida entre el segundo y tercer mes — por eso el mínimo es 3 meses.</div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div id="cta-wrap">
+  <div class="section">
+    <p class="eyebrow reveal" style="color:#86868B;">¿Listos para empezar?</p>
+    <h2 class="reveal d1">Posicionar a Aidalab<br/>empieza con una llamada.</h2>
+    <p class="lead reveal d2">20 minutos son suficientes para alinear objetivos y resolver cualquier duda.</p>
+    <div class="reveal d3">
+      <a class="wa-btn" href="https://wa.me/573133929157?text=Hola%20Mauro%2C%20vi%20la%20propuesta%20de%20Brandgo%20para%20Aidalab%20IPS%20y%20quiero%20agendar%20una%20reuni%C3%B3n." target="_blank">
+        <svg viewBox="0 0 32 32"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.83.738 5.485 2.027 7.797L0 32l8.418-2.007A15.937 15.937 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm7.27 19.425c-.398-.199-2.354-1.162-2.72-1.294-.366-.133-.633-.199-.9.199-.266.398-1.032 1.294-1.265 1.56-.233.266-.466.299-.864.1-.398-.2-1.682-.62-3.203-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.233-.398-.025-.613.175-.812.18-.178.398-.466.598-.7.199-.232.266-.398.398-.664.133-.266.067-.499-.033-.698-.1-.2-.9-2.168-1.232-2.967-.325-.78-.655-.674-.9-.686l-.766-.013c-.266 0-.698.1-1.065.499-.366.398-1.398 1.365-1.398 3.33 0 1.966 1.432 3.865 1.632 4.131.199.266 2.817 4.302 6.824 6.029.953.411 1.697.657 2.277.841.957.304 1.828.261 2.516.158.767-.114 2.354-.963 2.687-1.893.333-.93.333-1.727.233-1.893-.1-.166-.366-.266-.764-.465z"/></svg>
+        Escribir a Mauro
+      </a>
+    </div>
+    <p class="cta-sub reveal d4">+57 313 392 9157 · mindproductionangency@gmail.com · brandgo.co</p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Brandgo™ · <a href="https://brandgo.co" target="_blank">brandgo.co</a></p>
+  <p>Propuesta presentada a Aidalab IPS · Válida hasta julio de 2025</p>
+</footer>
+
+<script>
+// ── SCROLL REVEAL ──
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(el => io.observe(el));
+  setTimeout(() => {
+    document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
+  }, 80);
+})();
+
+// ── PRICE COUNTERS ──
+(function(){
+  function animCount(el, end, prefix, dur){
+    let start = null;
+    const step = ts => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + Math.round(ease * end).toLocaleString('es-CO');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const piezaEl = document.getElementById('counter-pieza');
+  const diaEl   = document.getElementById('counter-dia');
+  let fired = false;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !fired) {
+        fired = true;
+        animCount(piezaEl, 62500, '$', 1200);
+        animCount(diaEl,   50000, '$', 1400);
+        io.disconnect();
+      }
+    });
+  }, { threshold: 0.4 });
+  const target = document.querySelector('.price-display');
+  if (target) io.observe(target);
+})();
+
+// ── ROI SIMULATOR ──
+(function(){
+  const slider    = document.getElementById('roi-slider');
+  const patientsEl = document.getElementById('roi-patients');
+  const revenueEl  = document.getElementById('roi-revenue');
+  const costEl     = document.getElementById('roi-cost');
+  const netEl      = document.getElementById('roi-net');
+  const TICKET = 150000;
+  const PLAN   = 1500000;
+
+  function fmt(n){ return '$' + n.toLocaleString('es-CO'); }
+
+  function update(){
+    const p   = parseInt(slider.value);
+    const rev = p * TICKET;
+    const net = rev - PLAN;
+    patientsEl.textContent = p;
+    revenueEl.textContent  = fmt(rev);
+    costEl.textContent     = fmt(PLAN);
+    netEl.textContent      = (net >= 0 ? '+' : '') + fmt(net);
+    netEl.className        = 'roi-result-num' + (net >= 0 ? ' positive' : '');
+  }
+
+  if (slider) { slider.addEventListener('input', update); update(); }
+})();
+
+// ── COUNTDOWN TIMER ──
+(function(){
+  // Proposal expires 30 days from June 1, 2025
+  const expiry = new Date('2025-07-01T23:59:59');
+  const daysEl  = document.getElementById('t-days');
+  const hoursEl = document.getElementById('t-hours');
+  const minsEl  = document.getElementById('t-mins');
+  const secsEl  = document.getElementById('t-secs');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function tick(){
+    const now  = new Date();
+    const diff = expiry - now;
+    if (diff <= 0){
+      if (daysEl) daysEl.textContent = '00';
+      if (hoursEl) hoursEl.textContent = '00';
+      if (minsEl) minsEl.textContent = '00';
+      if (secsEl) secsEl.textContent = '00';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000)  / 60000);
+    const s = Math.floor((diff % 60000)    / 1000);
+    if (daysEl)  daysEl.textContent  = pad(d);
+    if (hoursEl) hoursEl.textContent = pad(h);
+    if (minsEl)  minsEl.textContent  = pad(m);
+    if (secsEl)  secsEl.textContent  = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+// ── FAQ ACCORDION ──
+(function(){
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      // Toggle clicked
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>
